@@ -337,12 +337,11 @@ a:hover { text-decoration: underline; }
 .dg-node { cursor: pointer; outline: none; }
 .dg-base { fill: var(--navy-deep); }
 .dg-ring {
-  fill: url(#dgNodeFill);
   stroke: var(--mint);
   stroke-width: 1.5;
   transition: stroke-width 0.3s var(--ease), stroke 0.3s var(--ease), filter 0.3s var(--ease);
 }
-.dg-center .dg-ring { fill: url(#dgCenterFill); stroke-width: 2; }
+.dg-center .dg-ring { stroke-width: 2; }
 .dg-icon {
   fill: none;
   stroke: var(--mint);
