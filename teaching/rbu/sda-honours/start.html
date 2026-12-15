@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start here | SDA Honours</title>
+  <meta name="description" content="Set up the computer you use for Software Development Automation: lab or personal computer, access, API keys and common Windows problems.">
+  <meta name="author" content="Aniket Pingley">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <span class="site">Software Development Automation</span>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="syllabus.html">Syllabus</a></li>
+        <li><a href="start.html" aria-current="page">Start here</a></li>
+        <li><a href="class.html">Class</a></li>
+        <li><a href="unit-1.html">Unit I</a></li>
+        <li><a href="unit-2.html">Unit II</a></li>
+        <li><a href="unit-3.html">Unit III</a></li>
+        <li><a href="unit-4.html">Unit IV</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <h1>Start here</h1>
+      <p class="meta">Set up before the first class · about 1 to 2 hours</p>
+
+      <p>On this page:</p>
+      <ul>
+        <li><a href="#computer">The computer you use</a></li>
+        <li><a href="#access">Which agent can you use?</a></li>
+        <li><a href="#keys">API keys</a></li>
+        <li><a href="#check">First check</a></li>
+        <li><a href="#versions">Tool versions</a></li>
+        <li><a href="#windows">Common Windows problems</a></li>
+      </ul>
+
+      <h2 id="computer">The computer you use</h2>
+      <p>You do this course in the lab. You can use the lab computers. You do not need a personal laptop. You may use your own laptop if you prefer.</p>
+
+      <h3>On a lab computer</h3>
+      <ul>
+        <li>Ask the instructor which tools are already installed. Do not install a tool that is already there.</li>
++
+
+        <li>If a tool is missing, ask the lab administrator to install it. Give them the command from the unit page.</li>
+        <li><strong>Save your work on GitHub often.</strong> A lab computer can be reset, or another student can use it next. Run <code>git push</code> before you leave.</li>
+        <li>Lab computers are shared. Follow the rules for API keys and sign-in below.</li>
+      </ul>
+
+      <h3>On your own laptop</h3>
+      <ul>
+        <li><strong>Memory:</strong> 16 GB is best. 8 GB works, but you must be careful (see below).</li>
+        <li><strong>Disk:</strong> keep at least 40 GB free. Docker images and models are large.</li>
+        <li><strong>Windows 10 or 11</strong> with permission to install programs.</li>
++
+
+      </ul>
+
+      <h3>If the computer has 8 GB of memory</h3>
+      <ul>
+        <li>Units I and II: small models with Ollama are fine. You do not need Docker.</li>
+        <li>Units III and IV: use a hosted model (Groq) while Docker, Jenkins or Compose are running. Keep Ollama stopped.</li>
+        <li>Limit the memory of WSL2. Create the file <code>%UserProfile%\.wslconfig</code> with the text below, then run <code>wsl --shutdown</code>.</li>
+      </ul>
+<pre><code>[wsl2]
+memory=4GB
+processors=2</code></pre>
+
+      <div class="note warn">
+        <strong>Download before class</strong>
+        <p>Docker images, Ollama models and large installers are big. Many students downloading at the same time makes the network slow. Ask the instructor which files to download before the class that needs them. Download them early, not all together in class.</p>
+      </div>
+
+      <h2 id="access">Which agent can you use?</h2>
+      <p>You need at least one coding agent. The course uses several, so that you can compare them.</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Option</th><th>Needs</th><th>Good for</th></tr></thead>
+          <tbody>
+            <tr><td>GitHub Copilot CLI</td><td>A GitHub account with Copilot access</td><td>Main agent, if your account works</td></tr>
+            <tr><td>Antigravity CLI</td><td>A Google account</td><td>A second agent to compare</td></tr>
+            <tr><td>OpenCode with Groq</td><td>A free Groq API key</td><td>Fast hosted models. Works if Copilot does not.</td></tr>
+            <tr><td>OpenCode with Ollama</td><td>Enough memory for a small model</td><td>Works offline. No key and no limit.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>If your Copilot account does not work</strong> (this has happened with student and free accounts), use OpenCode with Groq or Ollama. You can finish the whole course that way.</p>
+      <p><strong>Groq's free plan has limits.</strong> If you see a "rate limit" error: wait a minute, send less text, or switch to a small model on the computer.</p>
+
+      <h2 id="keys">API keys</h2>
+      <p>An API key is a secret password for a service. Anyone with your key can use your account.</p>
+      <div class="note warn">
+        <strong>On a shared lab computer</strong>
+        <ul>
+          <li>Use the <strong>current window only</strong> method below. Do not save the key for your user.</li>
+          <li>Do not write the key in any file on the computer.</li>
+          <li>Before you leave: close the terminal, run <code>gh auth logout</code>, sign out of GitHub and Google in the browser, and sign out of every agent tool.</li>
+          <li>If you think another person saw your key, delete it on the website and make a new one.</li>
+        </ul>
+      </div>
+      <ol>
+        <li>Create a key at <a href="https://console.groq.com">console.groq.com</a>.</li>
+        <li>Save it in an environment variable, not in a file in your project.</li>
+      </ol>
+      <p>PowerShell (for the current window only):</p>
+<pre><code>$env:GROQ_API_KEY = "paste-your-key-here"</code></pre>
+      <p>PowerShell (saved for your user, <strong>only on your own laptop</strong>, never on a lab computer):</p>
+<pre><code>[Environment]::SetEnvironmentVariable("GROQ_API_KEY", "paste-your-key-here", "User")</code></pre>
+      <p>Linux in WSL2 (add this line to <code>~/.bashrc</code>):</p>
+<pre><code>export GROQ_API_KEY="paste-your-key-here"</code></pre>
+      <div class="note warn">
+        <strong>Never do this</strong>
+        <ul>
+          <li>Do not paste a key into a prompt to an agent.</li>
+          <li>Do not write a key in a file that is committed to Git.</li>
+          <li>Do not show a key on screen during a demo.</li>
+        </ul>
+        <p>If a key is leaked, delete it at once on the website and make a new one.</p>
+      </div>
+
+      <h2 id="check">First check</h2>
+      <p>Install the tools for Unit I from the <a href="unit-1.html">Unit I page</a>. Then check each one. Every command should print a version number, not an error.</p>
+<pre><code>git --version
+gh --version
+node --version
+wsl --status</code></pre>
+      <p>Then ask your agent a first question. Use <code>copilot -p</code>, <code>agy -p</code> or <code>opencode run</code>:</p>
+<pre><code>copilot -p "Say hello in one short sentence."</code></pre>
+      <p>If you see an answer, your agent works. You are ready for the first class.</p>
+
+      <h2 id="versions">Tool versions</h2>
+      <p>Tools change fast. Do not trust a version number written on a web page. Ask the tool itself, and write the result in your own notes. If something behaves differently from this site, a new version is the first thing to check.</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Tool</th><th>Command that shows the version</th></tr></thead>
+          <tbody>
+            <tr><td>Git, GitHub CLI</td><td><code>git --version</code>, <code>gh --version</code></td></tr>
+            <tr><td>Node.js, npm</td><td><code>node --version</code>, <code>npm --version</code></td></tr>
+            <tr><td>OpenCode</td><td><code>opencode --version</code></td></tr>
+            <tr><td>Ollama</td><td><code>ollama --version</code></td></tr>
+            <tr><td>uv, just</td><td><code>uv --version</code>, <code>just --version</code></td></tr>
+            <tr><td>Docker</td><td><code>docker --version</code></td></tr>
+            <tr><td>Ansible (in WSL2)</td><td><code>ansible --version</code></td></tr>
+            <tr><td>OpenTofu</td><td><code>tofu --version</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Every tool also has <code>--help</code>. Read it. It is the best and most current guide.</p>
+
+      <h2 id="windows">Common Windows problems</h2>
+      <h3>Project folder in the wrong place</h3>
+      <p>In WSL2, keep your projects in the Linux home folder (for example <code>~/projects</code>). Do not work under <code>/mnt/c</code>. It is slow and it causes permission errors.</p>
+
+      <h3>The command is not found after install</h3>
+      <p>Close the terminal and open a new one. Windows does not update the PATH in a window that is already open.</p>
+
+      <h3>PowerShell says "running scripts is disabled"</h3>
+      <p>Allow scripts for your user only:</p>
+<pre><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></pre>
+
+      <h3>Strange line endings in Git</h3>
+      <p>Windows ends lines with two characters. Linux uses one. Shell scripts with Windows line endings fail in WSL2 with errors like <code>bad interpreter</code>. Set Git to handle it:</p>
+<pre><code>git config --global core.autocrlf input</code></pre>
+      <p>In a repository, a file named <code>.gitattributes</code> with the line <code>*.sh text eol=lf</code> keeps shell scripts correct.</p>
+
+      <h3>Docker cannot find WSL2</h3>
+      <p>Open Docker Desktop, go to Settings, then Resources, then WSL integration. Turn on Ubuntu. Docker Desktop needs WSL2.</p>
+
+      <h3>A winget command fails</h3>
+      <p>Some commands in the syllabus install several packages at once. Older winget versions can install only one package per command. If it fails, run one command for each package. Run <code>winget search name</code> to find the correct package ID.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p>Author: Aniket Pingley</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit I | SDA Honours</title>
+  <meta name="description" content="Unit I: DevOps foundations, Linux, version control and coding agents. Seminar topics and hands-on guides.">
+  <meta name="author" content="Aniket Pingley">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <span class="site">Software Development Automation</span>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="syllabus.html">Syllabus</a></li>
+        <li><a href="start.html">Start here</a></li>
+        <li><a href="class.html">Class</a></li>
+        <li><a href="unit-1.html" aria-current="page">Unit I</a></li>
+        <li><a href="unit-2.html">Unit II</a></li>
+        <li><a href="unit-3.html">Unit III</a></li>
+        <li><a href="unit-4.html">Unit IV</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <h1>Unit I: DevOps foundations, Linux, version control and agents</h1>
+      <p class="meta">Outcome CO1 · Seminar topics 1 to 8</p>
+
+      <p>In this unit you learn what DevOps is, how to work in Linux and Git, and how to use a coding agent. Open a topic or a guide below to read it.</p>
+      <ul>
+        <li><a href="#tools">Tools for this unit</a></li>
+        <li><a href="#topics">Seminar topics 1 to 8</a></li>
+        <li><a href="#guides">Hands-on guides</a></li>
+        <li><a href="#projects">Projects to explore</a></li>
+        <li><a href="#explore">Questions to explore</a></li>
+      </ul>
+
+      <h2 id="tools">Tools for this unit</h2>
+      <p>Run each command in PowerShell. Install one package at a time if a command with several packages fails.</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Tool</th><th>Used for</th><th>Install on Windows</th></tr></thead>
+          <tbody>
+            <tr><td>WSL2 with Ubuntu</td><td>Linux environment</td><td><code>wsl --install -d Ubuntu</code></td></tr>
+            <tr><td>Windows Terminal, PowerShell 7</td><td>Shell</td><td><code>winget install Microsoft.WindowsTerminal Microsoft.PowerShell</code></td></tr>
+            <tr><td>Git, GitHub CLI</td><td>Version control</td><td><code>winget install Git.Git GitHub.cli</code></td></tr>
+            <tr><td>VS Code</td><td>Editor</td><td><code>winget install Microsoft.VisualStudioCode</code></td></tr>
+            <tr><td>ripgrep, fd, jq, fzf</td><td>Search and text</td><td><code>winget install BurntSushi.ripgrep.MSVC sharkdp.fd jqlang.jq junegunn.fzf</code></td></tr>
+            <tr><td>GitHub Copilot CLI</td><td>Coding agent</td><td><code>winget install GitHub.Copilot</code></td></tr>
+            <tr><td>Antigravity CLI</td><td>Coding agent</td><td><code>winget install Google.AntigravityCLI</code></td></tr>
+            <tr><td>Node.js, OpenCode</td><td>Agent for Groq and local models</td><td><code>winget install OpenJS.NodeJS.LTS</code>, then <code>npm install -g opencode-ai</code></td></tr>
+            <tr><td>Groq API</td><td>Fast hosted models, free key with limits</td><td>Create a key at console.groq.com</td></tr>
+            <tr><td>Ollama, Qwen3.5 2B or Phi-4-mini</td><td>Small models on your CPU</td><td><code>winget install Ollama.Ollama</code>, then <code>ollama pull qwen3.5:2b</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <strong>Check first</strong>
+        <p>Some package names change. If an install command fails, run <code>winget search name</code>, or read the tool's own install page. Tell the instructor if a command on this site is wrong.</p>
+      </div>
+
+      <h2 id="topics">Seminar topics 1 to 8</h2>
+      <p>For each topic: use the questions to think and to lead the class. Use the links to read more. Then try it yourself on the computer.</p>
+
+      <details>
+        <summary>1. What DevOps is and why it came about</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>Before DevOps, developers wrote code and then passed it to an operations team to run. Developers wanted to change things fast. Operations wanted things to stay stable. This caused delays and blame.</li>
+  <li>DevOps means developers and operations share the work and the responsibility for software from idea to running service.</li>
+  <li>It has three parts: a culture (work together), practices (small changes, often), and tools (automation).</li>
+  <li>Core practices: version control, automated build and test, CI/CD, infrastructure as code, and monitoring.</li>
+  <li>How do we know if a team is doing well? Four common measures: how often it deploys, how long a change takes to reach users, how often a change causes a failure, and how fast it recovers.</li>
+  <li>Agents help you write and change things faster. Automation and tests are what keep that speed safe.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw two boxes, Dev and Ops, with a wall between them. Then erase the wall and draw a loop that connects the two boxes.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>Before DevOps, what was the problem between developers and operations teams?</li>
+          <li>What does "automate" mean here? Name one task that a person did by hand and a machine can do.</li>
+          <li>Is DevOps a tool, a job or a way of working?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://aws.amazon.com/devops/what-is-devops/">What is DevOps (AWS)</a></li>
+          <li><a href="https://www.atlassian.com/devops">DevOps guide (Atlassian)</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>2. Software development models and the DevOps lifecycle</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>Waterfall: requirements, design, build, test, release, in that order. It is simple, but a change late in the project is costly.</li>
+  <li>Agile: short cycles of one to four weeks. Each cycle gives working software and feedback from users.</li>
+  <li>The DevOps lifecycle is a loop: plan, code, build, test, release, deploy, operate, monitor. Then back to plan.</li>
+  <li>What we learn when we monitor goes back into the plan. This is why it is a loop and not a line.</li>
+  <li>Agents can help in every stage: write code, write tests, review changes, read logs. A person must check each result.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw Waterfall as a staircase going down. Next to it, draw the DevOps lifecycle as a loop with eight labels.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What is the difference between Waterfall and Agile? Draw both.</li>
+          <li>Why does the DevOps lifecycle look like a loop and not a line?</li>
+          <li>Where in the loop can an agent help?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://en.wikipedia.org/wiki/Software_development_process">Software development process (Wikipedia)</a></li>
+          <li><a href="https://www.atlassian.com/devops">DevOps guide (Atlassian)</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>3. Linux processes, files and permissions</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>A program is a file on disk. A process is a program that is running. Each process has a number called a PID.</li>
+  <li>Useful commands: <code>ps aux</code> (list processes), <code>top</code> (live view), <code>kill PID</code> (ask a process to stop).</li>
+  <li>Linux has one file tree that starts at <code>/</code>. Your home folder is <code>~</code>. Devices and processes also appear as files, so the same tools work on many things.</li>
+  <li>Permissions have three groups: the owner, the group, and everyone else. Each group can have read (r), write (w) and execute (x).</li>
+  <li>Numbers: r=4, w=2, x=1. So <code>rwx</code> is 7, <code>r-x</code> is 5, <code>r--</code> is 4. The mode <code>755</code> means rwxr-xr-x.</li>
+  <li>Why it matters for DevOps: servers, containers and pipeline runners are almost all Linux.</li>
+</ul>
+<pre><code>ls -l script.sh
+-rwxr-xr-- 1 anna staff 120 Jan 1 10:00 script.sh
+ |||||||||
+ |||  |||  others: r--
+ |||  group:  r-x
+ owner: rwx
+
+chmod 755 script.sh   # owner rwx, group r-x, others r-x
+chmod u+x script.sh   # add execute for the owner</code></pre>
+<h3>Draw this on the board</h3>
+<p>Draw the permission string and cut it into four parts: type, owner, group, others.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What is a process? How is it different from a program?</li>
+          <li>What do the letters in <code>-rwxr-xr--</code> mean? Who can do what?</li>
+          <li>Why is "everything is a file" a useful idea?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://linuxjourney.com/">Linux Journey</a></li>
+          <li><a href="https://man7.org/linux/man-pages/">Linux manual pages</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>4. Networking basics: IP, ports, DNS and HTTP</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>An IP address identifies a computer on a network, for example <code>192.168.1.10</code>. <code>127.0.0.1</code> (localhost) always means your own computer.</li>
+  <li>A port identifies one program on that computer. Common ports: 22 (SSH), 80 (HTTP), 443 (HTTPS).</li>
+  <li>DNS turns a name such as <code>example.com</code> into an IP address.</li>
+  <li>HTTP is a request and a response. The request has a method (GET to read, POST to send) and a path. The response has a status code and a body.</li>
+  <li>Status codes: 2xx success, 3xx redirect, 4xx the client made an error (404 not found), 5xx the server made an error (500).</li>
+  <li>You can look at all of this yourself with <code>nslookup example.com</code> and <code>curl -I https://example.com</code>.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw a timeline with four steps: browser asks DNS for the IP, browser connects to the IP and port, browser sends a GET, server sends a response.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What happens, step by step, when you type a web address and press Enter?</li>
+          <li>What is the job of DNS? What is the job of a port?</li>
+          <li>What do the status codes 200, 404 and 500 mean?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview">HTTP overview (MDN)</a></li>
+          <li><a href="https://howdns.works/">How DNS works</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>5. Shell scripting, pipes and exit codes</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>A shell script is a text file of commands. The first line, <code>#!/usr/bin/env bash</code>, says which program runs it.</li>
+  <li>A pipe <code>|</code> sends the output of one command into the next. A redirect <code>&gt;</code> writes output to a file, <code>&gt;&gt;</code> adds to a file, <code>2&gt;</code> sends error messages somewhere.</li>
+  <li>Every command ends with an exit code. <code>0</code> means success. Any other number means a failure. Read it with <code>$?</code>.</li>
+  <li><code>&amp;&amp;</code> runs the next command only if the first succeeded. <code>||</code> runs it only if the first failed.</li>
+  <li>Put variables in double quotes: <code>"$name"</code>. Without quotes, a space in a value breaks the command.</li>
+  <li>Start safer scripts with <code>set -euo pipefail</code>. It stops the script on an error, on an unset variable, and on a failure inside a pipe.</li>
+</ul>
+<pre><code>#!/usr/bin/env bash
+set -euo pipefail
+
+name="${1:-world}"
+echo "Hello, $name"
+ls /nonexistent &amp;&amp; echo "never printed"
+echo "never printed either"   # script stopped on the error above</code></pre>
+<h3>Draw this on the board</h3>
+<p>Draw three boxes joined by arrows, labelled with commands, and write the exit code under each box.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What does the pipe <code>|</code> do between two commands?</li>
+          <li>What is an exit code? Which number means "success"?</li>
+          <li>Why should a script stop when a command fails?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://www.gnu.org/software/bash/manual/bash.html">Bash manual</a></li>
+          <li><a href="https://explainshell.com/">explainshell: type a command, see an explanation</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. Git: commits, branches, merging and undoing</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>A commit is a snapshot of your project, with a message, an author and a link to its parent commit. Its ID is a long hash.</li>
+  <li>A branch is only a movable label that points to one commit. <code>HEAD</code> shows where you are now.</li>
+  <li>Git has three places: the working folder (your files), the staging area (<code>git add</code>), and the repository (<code>git commit</code>).</li>
+  <li>A merge joins two lines of history. A conflict happens when both lines changed the same part of a file. Git marks it with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. You choose the final text and commit.</li>
+  <li>Undo safely: <code>git restore file</code> (throw away changes in a file), <code>git restore --staged file</code> (unstage), <code>git revert ID</code> (add a new commit that cancels an old one).</li>
+  <li>Undo with care: <code>git reset --hard</code> moves the branch and deletes uncommitted work. <code>git reflog</code> shows where HEAD has been, and often lets you find lost commits.</li>
+  <li>Rule: do not rewrite history that other people already have.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw circles for commits, arrows to parents, and branch names as labels. Show a branch splitting and a merge commit with two parents.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What is stored in a commit? What is a branch, really?</li>
+          <li>What happens in a merge? Why can a merge have a conflict?</li>
+          <li>Which Git commands change history, and which only add to it?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://git-scm.com/book/en/v2">Pro Git (free book)</a></li>
+          <li><a href="https://learngitbranching.js.org/">Learn Git Branching (interactive)</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>7. What a coding agent is and how it works</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>A chat model takes text in and gives text out. An agent is a model plus a loop plus tools.</li>
+  <li>The loop: read the goal, decide the next step, use a tool (read a file, edit a file, run a command, search), look at the result, repeat until done.</li>
+  <li>The context window is the text the model can see at one time. In a long session old details fall out. A short <code>AGENTS.md</code> file helps the agent remember the rules.</li>
+  <li>Agents ask permission before they run commands or change files. Read each question. Do not approve something you do not understand.</li>
+  <li>Typical failures: wrong code said with confidence, packages or functions that do not exist, changing tests to make them pass, and doing more than you asked.</li>
+  <li>Good habit: ask for one small change, read the diff, run the checks, then ask for the next change.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw a circle for the model in the middle, tools around it (files, shell, search), and an arrow that loops from the result back to the model.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What is the difference between a chat model and a coding agent?</li>
+          <li>What is a tool call? Which tools does an agent use to read and change code?</li>
+          <li>What is a context window? What happens when it is full?</li>
+          <li>Why must a person still check the agent's work?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents (Anthropic)</a></li>
+          <li><a href="https://opencode.ai/docs/">OpenCode documents</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>8. Cloud models versus CPU models: tokens, speed, cost and privacy</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>A token is a piece of text. In English, one token is about four characters, or three quarters of a word. Limits and prices count tokens, for the text you send and the text you get back.</li>
+  <li>Cloud models are large and run on fast hardware. They are strong and fast, but need internet and a key. They have rate limits. Your text leaves your computer.</li>
+  <li>Small local models (about 1 to 4 billion parameters) run on your CPU. They are private, work offline and have no usage limit. They are slower and weaker on hard tasks.</li>
+  <li>A parameter is one learned number in the model. More parameters usually mean a better model, and more memory needed.</li>
+  <li>A simple plan: use a local model for easy and private work, and a cloud model for hard work.</li>
+  <li>Never send secrets, keys, or personal data of other people to a cloud model.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw a table with two columns, Cloud and CPU, and four rows: speed, quality, cost, privacy. Fill it in together with the class.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What is a token? How many tokens is one page of text?</li>
+          <li>Why is a small model on a CPU slower and less accurate? What do you gain?</li>
+          <li>Which code would you never send to a cloud model? Why?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://console.groq.com/docs">Groq documents</a></li>
+          <li><a href="https://ollama.com/library">Ollama model library</a></li>
+        </ul>
+      </details>
+
+      <h2 id="guides">Hands-on guides</h2>
+
+      <details>
+        <summary>WSL2 and the shell</summary>
+        <p><strong>Goal:</strong> run Linux commands on a Windows computer.</p>
+<h3>How it works</h3>
+<p>WSL2 runs a real Linux system inside a light virtual machine on Windows. Your Linux files are in your Linux home folder (<code>~</code>). Your Windows drives appear under <code>/mnt/c</code>. Keep your projects in <code>~</code>, because it is faster and has correct permissions.</p>
+
+        <h3>Install</h3>
+<pre><code>wsl --install -d Ubuntu</code></pre>
+        <p>Restart if Windows asks. Open "Ubuntu" from the Start menu and create a user name and password.</p>
+        <h3>First run</h3>
+<pre><code>pwd
+mkdir -p ~/projects/hello
+cd ~/projects/hello
+echo "hello" &gt; hello.txt
+ls -l
+cat hello.txt</code></pre>
+        <h3>Check it worked</h3>
+        <p><code>ls -l</code> shows <code>hello.txt</code>. <code>cat</code> prints <code>hello</code>. In PowerShell, <code>wsl -l -v</code> shows Ubuntu with version 2.</p>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>In your practice folder run <code>cat missing.txt</code>. Read the error. Read the exit code with <code>echo $?</code>.</li>
+  <li>Make a file, then run <code>chmod -x</code> or <code>chmod 000</code> on it and try to read it. Read the error. Restore it with <code>chmod 644</code>.</li>
+  <li>Remember: <code>rm</code> has no recycle bin. Run <code>ls</code> first, and use <code>rm -i</code>, so it asks you.</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Paste a long command and ask: "Explain this command part by part." Then check with <code>man</code> or explainshell.com.</li>
+  <li>Ask the agent to write a small script. Before you run it, read it line by line. Look for <code>rm</code>, <code>sudo</code> and <code>curl | sh</code>.</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li><code>wsl --install</code> fails: run <code>wsl --update</code>, restart, and try again. If it still fails, ask the lab administrator.</li>
+  <li>A strange state: run <code>wsl --shutdown</code> and start Ubuntu again. Update with <code>wsl --update</code>.</li>
+  <li><code>command not found</code>: check spelling, then check if the tool is installed (<code>which name</code>).</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Run <code>man ls</code> and find three options you did not know.</li>
+          <li>Write a script file with <code>#!/usr/bin/env bash</code> on the first line. Make it run with <code>chmod +x</code>.</li>
+          <li>Print the exit code of a command with <code>echo $?</code>. Compare a command that works with one that fails.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Git and GitHub CLI</summary>
+        <p><strong>Goal:</strong> keep a history of your work and put it on GitHub.</p>
+<h3>How it works</h3>
+<p>Git stores your work as commits. <code>git add</code> puts changes in the staging area. <code>git commit</code> saves the staged changes. <code>git switch</code> moves between branches. <code>gh</code> talks to GitHub from the terminal: it signs you in, and creates and reads repositories, issues and pull requests.</p>
+
+        <h3>Install and set up</h3>
+<pre><code>winget install Git.Git
+winget install GitHub.cli
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+gh auth login</code></pre>
+        <h3>First run</h3>
+<pre><code>mkdir git-demo
+cd git-demo
+git init
+echo "first" &gt; a.txt
+git add a.txt
+git commit -m "Add a.txt"
+git switch -c experiment
+echo "second" &gt;&gt; a.txt
+git commit -am "Change a.txt"
+git switch main
+git merge experiment
+git log --oneline --graph</code></pre>
+        <h3>Check it worked</h3>
+        <p><code>git log --oneline --graph</code> shows two commits. <code>git status</code> says the working tree is clean. If your first branch is called <code>master</code>, use that name in place of <code>main</code>.</p>
+        <h3>With GitHub</h3>
+<pre><code>gh repo create git-demo --private --source . --push
+gh repo view --web</code></pre>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Run <code>git status</code> in a folder that is not a repository. Read the error.</li>
+  <li>Run <code>git commit</code> when nothing is staged. Read what Git says and what it suggests.</li>
+  <li>Run <code>git log --oneline --graph --all</code> after each step. Seeing the graph makes branches clear.</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Ask the agent: "Write a commit message for this diff." Give it the output of <code>git diff --staged</code>. Then check that every sentence in the message is true.</li>
+  <li>Always commit before you ask an agent for a large change. Then <code>git diff</code> shows exactly what the agent changed.</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li><code>Author identity unknown</code>: set <code>user.name</code> and <code>user.email</code> with <code>git config --global</code>.</li>
+  <li><code>fatal: not a git repository</code>: you are in the wrong folder, or you forgot <code>git init</code>.</li>
+  <li><code>push rejected</code>: someone else changed the branch. Run <code>git pull</code>, fix any conflict, push again.</li>
+  <li>GitHub sign-in problems: run <code>gh auth status</code> and, if needed, <code>gh auth login</code> again.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Run <code>git help</code> and read the common commands.</li>
+          <li>Make the same line different on two branches, then merge. Read the conflict markers.</li>
+          <li>Run <code>gh --help</code>. Find how to work with issues and pull requests.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Search tools: ripgrep, fd, jq, fzf</summary>
+        <p><strong>Goal:</strong> find files and text fast, and read JSON.</p>
+<h3>How it works</h3>
+<p><code>rg</code> searches the text inside files and skips files listed in <code>.gitignore</code>. <code>fd</code> searches file names. <code>jq</code> reads JSON and prints the parts you ask for. <code>fzf</code> lets you pick one line from a list by typing a few letters.</p>
+
+        <h3>Install</h3>
+<pre><code>winget install BurntSushi.ripgrep.MSVC
+winget install sharkdp.fd
+winget install jqlang.jq
+winget install junegunn.fzf</code></pre>
+        <h3>First run</h3>
+<pre><code>rg "hello" .
+fd ".txt"
+echo '{"name":"sda","units":4}' | jq .
+echo '{"name":"sda","units":4}' | jq .units</code></pre>
+        <h3>Check it worked</h3>
+        <p><code>rg</code> prints matching lines with file names. <code>jq .units</code> prints <code>4</code>.</p>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Run <code>echo '{bad json' | jq .</code> and read the error.</li>
+  <li>Search for a text with a special character, such as <code>rg "("</code>. See the regular expression error. Use <code>rg -F "("</code> to search for the plain text.</li>
+  <li>Run <code>rg</code> in a folder with a <code>.gitignore</code>. Which files are skipped? Add <code>--no-ignore</code> to see them.</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Ask the agent to explain a <code>jq</code> filter, then run the filter on a small file and check that it is right.</li>
+  <li>Ask the agent for a <code>rg</code> command that finds a word only in <code>.md</code> files. Test it.</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li><code>command not found</code> after install: close the terminal and open a new one.</li>
+  <li>On Ubuntu, <code>fd</code> may be called <code>fdfind</code>, and <code>rg</code> may need <code>sudo apt install ripgrep</code>.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Search only one file type with <code>rg --type</code> or <code>-g</code>.</li>
+          <li>Pipe <code>git log --oneline</code> into <code>fzf</code>.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Coding agent CLIs: Copilot and Antigravity</summary>
+        <p><strong>Goal:</strong> ask an agent to do a small task in a folder, and check the result.</p>
+<h3>How it works</h3>
+<p>The agent CLI starts in your current folder. It can read files there, suggest edits and run commands. Before it does a risky step, it asks you. The first time, it also asks if you trust the folder. Start it only in folders you want it to use.</p>
+
+        <h3>Install</h3>
+<pre><code>winget install GitHub.Copilot
+winget install Google.AntigravityCLI</code></pre>
+        <p>Sign in the first time you start each tool. The package names may change, so use <code>winget search</code> if one fails.</p>
+        <h3>First run</h3>
+        <p>Work in a new, empty Git folder. Start the agent and ask for something small:</p>
+<pre><code>cd ~/projects/hello
+copilot
+# then type: Create a file greet.py that prints "Hello, SDA". Do not change other files.</code></pre>
+        <p>For one question without a chat, use the <code>-p</code> option:</p>
+<pre><code>copilot -p "Explain what git status shows, in three short lines."
+agy -p "Explain what git status shows, in three short lines."</code></pre>
+        <h3>Check it worked</h3>
+        <p>Run <code>git status</code> and <code>git diff</code>. Only the files you expected should change. Run the program yourself.</p>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Give the agent a vague task, such as "make this better", in an empty folder. See what it does. Then give a precise task with a file name and a way to check it.</li>
+  <li>Ask for something that needs a file the agent cannot see. Does it say so, or does it invent something?</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Ask: "Explain what you changed and why." Compare the answer with <code>git diff</code>. Do they agree?</li>
+  <li>Ask the agent to list what it is about to do before it does it.</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li>Sign-in loops: sign out and in again, or check your account has access.</li>
+  <li>No answer: check the network and the rate limit. Try again in a minute.</li>
+  <li>Wrong files changed: you started the agent in the wrong folder. Use <code>git restore</code> to undo, and start again in the right folder.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Give both agents the same task. How are the results different?</li>
+          <li>Ask for a change that is too big. See what the agent does. How can you ask in smaller steps?</li>
+          <li>Run <code>copilot --help</code> and read every option.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>OpenCode with Groq</summary>
+        <p><strong>Goal:</strong> use a fast hosted model through one open tool.</p>
+<h3>How it works</h3>
+<p>OpenCode is a front end. It sends your prompt, with parts of your files, over the internet to a model provider. Groq runs the model. Your key proves who you are and counts your usage. Free keys have rate limits.</p>
+
+        <h3>Install</h3>
+<pre><code>winget install OpenJS.NodeJS.LTS
+npm install -g opencode-ai</code></pre>
+        <p>Close the terminal and open a new one, so the PATH is updated.</p>
+        <h3>First run</h3>
+        <p>Make a Groq key (see <a href="start.html#keys">API keys</a>). Then connect it:</p>
+<pre><code>opencode auth login
+# choose Groq, then paste the key when asked
+opencode run "Explain what a pipe does in a shell, in two sentences."</code></pre>
+        <h3>Check it worked</h3>
+        <p>You see an answer. If you see "rate limit", wait a minute or send less text.</p>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Turn off Wi-Fi and run <code>opencode run "hello"</code>. Read the error. Turn Wi-Fi on again.</li>
+  <li>Send a very long prompt. Does Groq answer, or does it refuse? Read the message.</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Ask the model: "What is a token?" Then ask again in a new session. Are the answers the same?</li>
+  <li>Ask it a fact you can check, and check it on the official website.</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li>Error 401: the key is wrong or missing. Make a new key.</li>
+  <li>Error 429: you hit the rate limit. Wait, or use a smaller model, or a local model.</li>
+  <li><code>opencode</code> not found: close the terminal, open it again. If <code>npm install -g</code> fails with a permission error, ask the lab administrator.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Run <code>opencode</code> without options to open the full screen.</li>
+          <li>Find out in the Groq documents which models are free. Try two. Which is faster?</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Ollama and small models</summary>
+        <p><strong>Goal:</strong> run a language model on the computer itself, without internet.</p>
+<h3>How it works</h3>
+<p>Ollama downloads the model file to your computer and runs a small server on your computer (port 11434). The model runs on your CPU and uses your memory. Models are often "quantized": stored with fewer bits, so they are smaller and a little less exact.</p>
+
+        <h3>Install</h3>
+<pre><code>winget install Ollama.Ollama
+ollama pull qwen3.5:2b</code></pre>
+        <p>The download is large. Ask the instructor if the model is already on the lab computer. If the model name is not found, see the <a href="https://ollama.com/library">Ollama library</a> for the current name.</p>
+        <h3>First run</h3>
+<pre><code>ollama list
+ollama run qwen3.5:2b "What is a shell? Answer in two sentences."</code></pre>
+        <h3>Check it worked</h3>
+        <p><code>ollama list</code> shows the model. You get an answer, slower than from Groq.</p>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Ask the small model a hard question, such as to write a long program. Watch the time and the quality.</li>
+  <li>Ask for a fact you can verify. Small models often make up details. Check the answer.</li>
+  <li>Watch memory in Task Manager. Does the computer become slow?</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Ask the same question to the small model and a Groq model. Write the time and your opinion of each answer.</li>
+  <li>Inside <code>ollama run</code>, type <code>/bye</code> to leave.</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li>Out of memory: close other programs, or use a smaller model.</li>
+  <li>Very slow: this is normal on a CPU. Use a shorter prompt.</li>
+  <li><code>model not found</code>: check the exact name in the Ollama library.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Ask the same question to the small model and to a Groq model. Compare speed and quality.</li>
+          <li>Watch memory in Task Manager while the model runs.</li>
+          <li>Stop Ollama when you do not need it, to free memory.</li>
+        </ul>
+      </details>
+
+      <h2 id="projects">Projects to explore</h2>
+      <p>These open source projects on GitHub fit this unit. Read their code and documents, and run them in a practice folder. Before you reuse any code, read the project's licence file.</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Project</th><th>Licence</th><th>What it is and what to try</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://github.com/bats-core/bats-core">bats-core/bats-core</a></td><td>MIT</td><td>Test framework for shell scripts. Read the examples in the README. Write one test for a small script.</td></tr>
+            <tr><td><a href="https://github.com/koalaman/shellcheck">koalaman/shellcheck</a></td><td>GPL-3.0</td><td>Finds mistakes in shell scripts. Run it on a script you wrote. Read each warning and its explanation page.</td></tr>
+            <tr><td><a href="https://github.com/VirtusLab/git-machete">VirtusLab/git-machete</a></td><td>MIT</td><td>A Python tool that helps manage Git branches. Clone it. Find where it runs Git commands. Read its tests.</td></tr>
+            <tr><td><a href="https://github.com/anomalyco/opencode">anomalyco/opencode</a></td><td>MIT</td><td>The open source coding agent used in this course. It was earlier at sst/opencode. Read how it defines tools and agents. Use it, do not try to change it.</td></tr>
+            <tr><td><a href="https://github.com/ollama/ollama">ollama/ollama</a></td><td>MIT</td><td>Runs language models on your own computer. Browse the model library. Compare two model sizes.</td></tr>
+            <tr><td><a href="https://github.com/agentsmd/agents.md">agentsmd/agents.md</a></td><td>MIT</td><td>The open format for AGENTS.md files, with examples. Read two examples. Write your own for a small project.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="explore">Questions to explore</h2>
+      <ul>
+        <li>Why does Git store snapshots and not only differences? What does this allow?</li>
+        <li>You have a 4 GB model and a cloud model. Describe three tasks and decide which model does each.</li>
+        <li>Your agent says "done" but did not run the program. How can you make sure it runs it next time?</li>
+        <li>An agent made a change you do not understand. What do you do before you accept it?</li>
+        <li>You must choose between a cloud model and a small local model for a private project. What do you pick, and why?</li>
+        <li>Which DevOps task in your own life could a script do for you every day?</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <p>Author: Aniket Pingley</p>
+  </footer>
+</body>
+</html>

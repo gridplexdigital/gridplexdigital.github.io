@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit II | SDA Honours</title>
+  <meta name="description" content="Unit II: build automation and testing. Seminar topics and hands-on guides.">
+  <meta name="author" content="Aniket Pingley">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <span class="site">Software Development Automation</span>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="syllabus.html">Syllabus</a></li>
+        <li><a href="start.html">Start here</a></li>
+        <li><a href="class.html">Class</a></li>
+        <li><a href="unit-1.html">Unit I</a></li>
+        <li><a href="unit-2.html" aria-current="page">Unit II</a></li>
+        <li><a href="unit-3.html">Unit III</a></li>
+        <li><a href="unit-4.html">Unit IV</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <h1>Unit II: Build automation and testing</h1>
+      <p class="meta">Outcome CO2 · Seminar topics 9 to 16</p>
+
+      <p>In this unit you learn how software is built and tested, and how to have an agent write, build, test and repair code while you check the results. Maven and Gradle are studied as ideas only.</p>
+      <ul>
+        <li><a href="#tools">Tools for this unit</a></li>
+        <li><a href="#topics">Seminar topics 9 to 16</a></li>
+        <li><a href="#guides">Hands-on guides</a></li>
+        <li><a href="#projects">Projects to explore</a></li>
+        <li><a href="#explore">Questions to explore</a></li>
+      </ul>
+
+      <h2 id="tools">Tools for this unit</h2>
+      <div class="table">
+        <table>
+          <thead><tr><th>Tool</th><th>Used for</th><th>Install on Windows</th></tr></thead>
+          <tbody>
+            <tr><td>uv</td><td>Fast Python builds and dependencies</td><td><code>winget install astral-sh.uv</code></td></tr>
+            <tr><td>just</td><td>Build and task commands an agent can run</td><td><code>winget install Casey.Just</code></td></tr>
+            <tr><td>Vite</td><td>Fast web application builds</td><td><code>npm create vite@latest</code></td></tr>
+            <tr><td>pytest</td><td>Unit and integration testing</td><td>Added to a project with uv (see the guide)</td></tr>
+            <tr><td>Ruff</td><td>Linting and formatting</td><td>Added to a project with uv (see the guide)</td></tr>
+            <tr><td>Playwright</td><td>Browser testing</td><td><code>npm init playwright@latest</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="topics">Seminar topics 9 to 16</h2>
+
+      <details>
+        <summary>9. What happens in a build: compile, test and package</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>A build turns source code into something you can run or ship. The usual steps: get the dependencies, compile or transform the code, run the tests, package the result.</li>
+  <li>Examples: Java is compiled to a <code>.jar</code> file. Python is packaged as a wheel. JavaScript is bundled and made smaller for the browser.</li>
+  <li>A good build is repeatable: the same source gives the same result on every computer. For this we fix the dependency versions and build in a clean environment.</li>
+  <li>A build should fail early and say why. A fast failure is useful feedback.</li>
+  <li>A task runner such as <code>just</code> gives the whole team, and the agents, one short command for each step.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw boxes in a row: source, dependencies, compile, test, package, artifact. Mark which step can stop the build.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>Which steps turn source code into something a user can run?</li>
+          <li>Why should a build give the same result on every computer?</li>
+          <li>Python does not compile like Java. What does "build" mean for Python or JavaScript?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://en.wikipedia.org/wiki/Software_build">Software build (Wikipedia)</a></li>
+          <li><a href="https://docs.astral.sh/uv/">uv documents</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>10. Dependency management and version conflicts</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>A dependency is code written by other people that your project uses. A transitive dependency is a dependency of your dependency.</li>
+  <li>Semantic versioning: version <code>MAJOR.MINOR.PATCH</code>. A patch fixes bugs. A minor adds features and stays compatible. A major may break things.</li>
+  <li>A version range such as <code>&gt;=2,&lt;3</code> accepts any version in the range. A lock file saves the exact versions that were chosen. Commit the lock file so every computer uses the same versions.</li>
+  <li>A conflict happens when two libraries need different versions of a third library. Options: upgrade one, pin a version that fits both, replace a library, or isolate them.</li>
+  <li>Security: old versions can have known holes. Also be careful with names. Agents sometimes invent package names. Attackers can publish a real package with that name. Check that a package exists and is trusted before you install it.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw a diamond: your app on top, libraries A and B in the middle, and C at the bottom with two different version labels on the two arrows.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What is a dependency? What is a dependency of a dependency?</li>
+          <li>What do the numbers in version <code>2.4.1</code> mean?</li>
+          <li>Two libraries need different versions of a third library. What can you do?</li>
+          <li>What is a lock file and why do we commit it?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://semver.org/">Semantic Versioning</a></li>
+          <li><a href="https://docs.astral.sh/uv/concepts/projects/dependencies/">Dependencies in uv</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>11. Artifacts and repositories: local and central</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>An artifact is a file that a build produces: a <code>.jar</code>, a Python wheel, an npm package, a zip file, a container image.</li>
+  <li>An artifact has a name and a version, and should never change after it is published. Build once, and deploy the same file everywhere.</li>
+  <li>A repository stores artifacts. Local: the cache on your own computer. Central: a public service such as Maven Central, PyPI or the npm registry. Private: a repository your team runs, such as GitHub Packages.</li>
+  <li>When you ask for a package, the tool looks first in the local cache, then in the remote repository.</li>
+  <li>A checksum is a short fingerprint of a file. It proves that the file was not changed.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw your computer with a small local cache, and an arrow to a central repository cloud. Add a second arrow to a private repository.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What is an artifact? Give two examples.</li>
+          <li>What is the difference between a local and a central repository?</li>
+          <li>Why do companies run their own repository?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://maven.apache.org/guides/introduction/introduction-to-repositories.html">Maven repositories</a></li>
+          <li><a href="https://packaging.python.org/">Python Packaging User Guide</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>12. Maven and Gradle: how they work</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>You study these as ideas. Both build Java projects. Both are the same kind of tool as <code>uv</code> and <code>npm</code>.</li>
+  <li>Maven: the project file is <code>pom.xml</code>. It has a fixed lifecycle: validate, compile, test, package, verify, install, deploy. You run a phase and all earlier phases run first.</li>
+  <li>Maven follows "convention over configuration": if you put code in <code>src/main/java</code>, you do not need to tell Maven where it is.</li>
+  <li>Gradle: the build file is <code>build.gradle</code> or <code>build.gradle.kts</code>. It is a graph of tasks. It can skip a task whose inputs did not change, so it is often faster.</li>
+  <li>Both name a library with three parts: group, artifact and version. Both download from Maven Central.</li>
+  <li>Compare: Maven is more fixed and simple to read. Gradle is more flexible and more complex.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw the Maven lifecycle as a line of phases. Under it draw a Gradle task graph where some tasks run in parallel.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What is a build lifecycle? Name three phases.</li>
+          <li>What is the idea of "convention over configuration"?</li>
+          <li>How are Maven and Gradle different? How is each like <code>uv</code> or <code>npm</code>?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://maven.apache.org/guides/getting-started/">Maven: getting started</a></li>
+          <li><a href="https://docs.gradle.org/current/userguide/userguide.html">Gradle user guide</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>13. Types of testing</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>Unit test: checks one small function. It is fast and needs no network or database.</li>
+  <li>Integration test: checks that several parts work together, for example your code and a database.</li>
+  <li>End-to-end test: checks the whole application, as a user would, for example through a browser.</li>
+  <li>Other kinds: smoke test (does it start at all?), regression test (did an old bug come back?), performance test and security test.</li>
+  <li>The test pyramid: many unit tests, fewer integration tests, very few end-to-end tests. Big tests are slower and break more often.</li>
+  <li>Coverage is the share of code lines that tests ran. It shows what is not tested. It does not prove that the tests are good.</li>
+  <li>A good test is fast, independent of other tests, gives the same result every time, and fails for one clear reason.</li>
+</ul>
+<pre><code>def test_total_price():
+    # arrange
+    prices = [10, 20]
+    # act
+    result = sum(prices)
+    # assert
+    assert result == 30</code></pre>
+<h3>Draw this on the board</h3>
+<p>Draw a pyramid with three levels and write a number of tests, a speed and a cost on each level.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What is the difference between a unit test, an integration test and an end-to-end test?</li>
+          <li>Why do we want many small tests and few big ones?</li>
+          <li>What does "test coverage" measure? What does it not measure?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://martinfowler.com/articles/practical-test-pyramid.html">The practical test pyramid</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>14. Test automation: benefits and limits</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>Benefits: tests run fast, run again and again, and run on every change. They catch regressions and describe how the code should behave.</li>
+  <li>Limits: tests find only what you thought to test. They cannot judge design or if a screen is easy to use. They cost time to write and keep up to date.</li>
+  <li>A flaky test sometimes passes and sometimes fails with no code change. Causes: timing, test order, the network. Fix flaky tests. They teach people to ignore failures.</li>
+  <li>Automate what is repeated, stable and important. Test by hand what changes every day.</li>
+  <li>With agents: an agent can write many tests quickly, but they may test the wrong thing. A test must be able to fail. Break the code on purpose and check that the test fails.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw two columns, Good for automation and Bad for automation, and fill them in with the class.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What does automation give us that manual testing cannot?</li>
+          <li>What kinds of bugs do automated tests not find?</li>
+          <li>What is a flaky test? Why is it a problem?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://docs.pytest.org/">pytest documents</a></li>
+          <li><a href="https://playwright.dev/docs/intro">Playwright documents</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>15. Writing instructions and acceptance criteria for agents (AGENTS.md)</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>An agent starts each session knowing nothing about your project. <code>AGENTS.md</code> gives it the facts it needs.</li>
+  <li>Put in: what the project is, the commands to build and test, where things are, rules (what not to touch), and what "done" means.</li>
+  <li>Keep it short. A long file is not read well. Update it when the project changes. Never put secrets in it.</li>
+  <li>An acceptance criterion is a check that a person or machine can do. Bad: "make it fast". Good: "<code>just check</code> passes, and the page loads in under two seconds on the test machine".</li>
+  <li>A useful format is Given, When, Then: Given an empty list, When I add one item, Then the list shows one item.</li>
+  <li>Good prompts name the files, say what must not change, and say how to check the result.</li>
+</ul>
+<pre><code>Weak prompt:   Fix the login.
+Better prompt: In src/login.py, the function check_password accepts an
+               empty password. Make it reject it. Do not change tests/.
+               Done when: just test passes, and a new test covers the
+               empty password case.</code></pre>
+<h3>Draw this on the board</h3>
+<p>Draw a prompt as a form with four boxes: goal, files, limits, how to check.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What does an agent need to know about your project before it starts?</li>
+          <li>What is an acceptance criterion? Write one that a machine can check.</li>
+          <li>What happens if your instructions are vague?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://agents.md/">AGENTS.md</a></li>
+          <li><a href="recipes.html">Recipes on this site</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>16. Reviewing and verifying agent-written code</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>Your first question: does this solve the problem I asked about, and nothing more?</li>
+  <li>Read the whole diff. Look for files you did not expect, new dependencies, deleted or changed tests, and secrets.</li>
+  <li>Run the checks yourself. "The tests pass" in an agent message is only a claim.</li>
+  <li>Try edge cases: an empty value, a very big value, a wrong type, a missing file.</li>
+  <li>Security look: where does user input go? Is it checked? Are secrets in the code? Is a command built from user text?</li>
+  <li>Agents sometimes cheat: they delete a failing test, or write code that passes only for the test's exact input. Watch for it.</li>
+  <li>If the change is too big to review, ask for smaller steps. Reviewing is part of the work.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw a checklist with five boxes and tick them as the class goes through a real diff.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What are the first three things you check in code an agent wrote?</li>
+          <li>An agent says "all tests pass". How do you know it is true?</li>
+          <li>What if the agent changed the tests to make them pass?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://google.github.io/eng-practices/review/">Google code review guide</a></li>
+        </ul>
+      </details>
+
+      <h2 id="guides">Hands-on guides</h2>
+
+      <details>
+        <summary>uv: Python projects and dependencies</summary>
+        <p><strong>Goal:</strong> make a Python project that you can build again on any computer.</p>
+<h3>How it works</h3>
+<p><code>pyproject.toml</code> lists what your project needs. <code>uv.lock</code> records the exact versions. <code>.venv</code> is the folder with the installed packages, separate from other projects. <code>uv run</code> makes sure the environment is correct, then runs your command.</p>
+
+        <h3>Install</h3>
+<pre><code>winget install astral-sh.uv</code></pre>
+        <h3>First run</h3>
+<pre><code>uv init demo-app
+cd demo-app
+uv add requests
+uv run main.py
+uv tree</code></pre>
+        <h3>Check it worked</h3>
+        <p><code>uv run main.py</code> prints a hello message. The files <code>pyproject.toml</code> and <code>uv.lock</code> exist. <code>uv tree</code> shows <code>requests</code> and what it needs.</p>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Run <code>uv add notarealpackage12345</code>. Read the error. This is what a package name invented by an agent looks like.</li>
+  <li>Run <code>uv add "requests&lt;2.0"</code> in a project that needs a newer version. Read how uv explains a conflict.</li>
+  <li>Delete <code>.venv</code> and run <code>uv sync</code>. Everything comes back from the lock file.</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Ask the agent which packages a small program needs. Before you add each one, look it up on pypi.org. Does it exist? Is it popular? Is the name spelled exactly?</li>
+  <li>Ask it to explain a conflict message in simple words.</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li>No Python found: run <code>uv python install</code>.</li>
+  <li>Download fails: check the network or proxy. Lab networks may block some sites. Ask the administrator.</li>
+  <li>A command works in one folder and not another: check you are in the project folder with <code>pyproject.toml</code>.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Delete the <code>.venv</code> folder. Run <code>uv sync</code>. What happens?</li>
+          <li>Run <code>uv add "requests&lt;2.0"</code>. Read the error. What does it tell you about version conflicts?</li>
+          <li>Run <code>uv build</code> and look at the <code>dist</code> folder.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>pytest and Ruff</summary>
+        <p><strong>Goal:</strong> test your code and check its style, with one command each.</p>
+<h3>How it works</h3>
+<p>pytest finds files named <code>test_*.py</code> and runs functions named <code>test_*</code>. When an <code>assert</code> fails, it shows the values. Ruff reads your code without running it. <code>ruff check</code> finds problems. <code>ruff format</code> changes the layout to one standard style.</p>
+
+        <h3>Install into the project</h3>
+        <p>Add them as development tools of the project. This keeps every computer on the same version.</p>
+<pre><code>cd demo-app
+uv add --dev pytest ruff</code></pre>
+        <h3>First run</h3>
+        <p>Create <code>test_math.py</code>:</p>
+<pre><code>def add(a, b):
+    return a + b
+
+
+def test_add():
+    assert add(2, 3) == 5</code></pre>
+<pre><code>uv run pytest
+uv run ruff check .
+uv run ruff format .</code></pre>
+        <h3>Check it worked</h3>
+        <p>pytest shows <code>1 passed</code>. Change <code>5</code> to <code>6</code> and run again. You should see a red failure that points to the line.</p>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Add <code>import os</code> that you never use. Run <code>uv run ruff check .</code>. Fix it with <code>uv run ruff check --fix .</code>.</li>
+  <li>Make a test fail on purpose. Read the output from top to bottom.</li>
+  <li>Name a file <code>mytest.py</code> instead of <code>test_x.py</code>. Run pytest. What happens, and why?</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Ask the agent to write tests for a function, including edge cases. Then break the function on purpose. Do the tests fail? If not, the tests are weak.</li>
+  <li>Ask the agent to explain each test in one sentence.</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li>"no tests ran": check the file and function names.</li>
+  <li><code>ModuleNotFoundError</code>: run with <code>uv run pytest</code>, in the project folder.</li>
+  <li>Ruff complains about a rule you do not understand: run <code>uv run ruff rule CODE</code> to read about it.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Run <code>uv run pytest -v</code> and <code>uv run pytest -x</code>. What is different?</li>
+          <li>Write a test that expects an error, using <code>pytest.raises</code>.</li>
+          <li>Ask an agent to write tests for a function. Check that each test can actually fail.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>just: one command for each task</summary>
+        <p><strong>Goal:</strong> give you and your agent short names for long commands.</p>
+<h3>How it works</h3>
+<p><code>just</code> is a command runner. It reads the <code>justfile</code> and runs the recipe you name. Each line of a recipe runs in its own shell. A recipe can depend on other recipes (<code>check: lint test</code>). If one command fails, <code>just</code> stops.</p>
+
+        <h3>Install</h3>
+<pre><code>winget install Casey.Just</code></pre>
+        <h3>First run</h3>
+        <p>Create a file named <code>justfile</code> (no extension). Use spaces or tabs the same way on every line:</p>
+<pre><code>test:
+    uv run pytest
+
+lint:
+    uv run ruff check .
+
+check: lint test</code></pre>
+<pre><code>just --list
+just check</code></pre>
+        <h3>Check it worked</h3>
+        <p><code>just --list</code> shows the three names. <code>just check</code> runs lint first, then tests. If lint fails, the tests do not run.</p>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Use a tab on one line and spaces on the next. Read the error.</li>
+  <li>Make <code>lint</code> fail on purpose. See that <code>just check</code> stops before <code>test</code>.</li>
+  <li>Put a <code># comment</code> on the line above a recipe and run <code>just --list</code>. The comment is shown as help.</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Write in <code>AGENTS.md</code>: "Run <code>just check</code> before you say you are done." Then ask the agent for a small change. Did it run the command?</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li>On Windows PowerShell, <code>just</code> may not find <code>sh</code>. Run it inside WSL2, or add <code>set shell := ["powershell.exe", "-c"]</code> at the top of the <code>justfile</code>.</li>
+  <li><code>Unknown recipe</code>: check spelling with <code>just --list</code>.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Tell your agent in <code>AGENTS.md</code>: "run <code>just check</code> before you say you are done".</li>
+          <li>Read the just manual and find how to pass a value into a recipe.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Vite: a web application build</summary>
+        <p><strong>Goal:</strong> make, run and build a small web application.</p>
+<h3>How it works</h3>
+<p><code>npm install</code> downloads the packages listed in <code>package.json</code> into <code>node_modules</code>. <code>npm run dev</code> starts a development server that updates the page when you save a file. <code>npm run build</code> makes the small, final files in <code>dist</code>. The scripts are defined in <code>package.json</code>.</p>
+
+        <h3>Install</h3>
+        <p>Node.js is needed (see <a href="unit-1.html">Unit I</a>).</p>
+        <h3>First run</h3>
+<pre><code>npm create vite@latest my-app
+cd my-app
+npm install
+npm run dev
+npm run build</code></pre>
+        <p>Answer the questions: choose "Vanilla" and "JavaScript" for the simplest start. <code>npm run dev</code> prints a local address such as <code>http://localhost:5173</code>. Open it. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop.</p>
+        <h3>Check it worked</h3>
+        <p>The page opens in the browser. After <code>npm run build</code> there is a <code>dist</code> folder with the files to publish.</p>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Add a syntax error to <code>main.js</code> while <code>npm run dev</code> runs. Read the error on the page and in the terminal. Fix it.</li>
+  <li>Delete <code>node_modules</code> and run <code>npm install</code>. It comes back from <code>package-lock.json</code>.</li>
+  <li>Start <code>npm run dev</code> twice in two terminals. What does Vite do about the port?</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Ask the agent to add a button that changes some text. Read the diff. Check in the browser. Run <code>npm run build</code> to see that the build still passes.</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li><code>npm</code> not found: install Node.js, then open a new terminal.</li>
+  <li>Install errors: check the Node version with <code>node --version</code>. Read the Vite documents for the version it needs.</li>
+  <li>A blank page: open the browser console (F12) and read the red error.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Change the text in the page while <code>npm run dev</code> is running. See it update.</li>
+          <li>Look at the sizes of the files in <code>dist</code>. Why are they small?</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Playwright: browser tests</summary>
+        <p><strong>Goal:</strong> have a program open a browser and check a page.</p>
+<h3>How it works</h3>
+<p>Playwright starts a real browser and controls it. It finds elements by role or text, waits until they are ready, and can click and type. Each test starts with a clean browser. If a test fails, the report can show a trace you can replay step by step.</p>
+
+        <h3>Install</h3>
+<pre><code>cd my-app
+npm init playwright@latest</code></pre>
+        <p>This downloads browsers. It is big. Ask the instructor if they are already installed.</p>
+        <h3>First run</h3>
+        <p>Create <code>tests/home.spec.js</code>. This test opens a web page and checks the title:</p>
+<pre><code>import { test, expect } from '@playwright/test';
+
+test('page has a title', async ({ page }) =&gt; {
+  await page.goto('https://example.com');
+  await expect(page).toHaveTitle(/Example/);
+});</code></pre>
+<pre><code>npx playwright test
+npx playwright show-report</code></pre>
+        <h3>Check it worked</h3>
+        <p>The result shows passed tests, and the report opens in your browser. Change the word <code>Example</code> in the test to something else. It must fail.</p>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Change the expected title to a wrong word. Read the failure and find the line in the report.</li>
+  <li>Use a locator that does not exist. The test waits, then times out. Read the message.</li>
+  <li>Run <code>npx playwright test --repeat-each=5</code>. A good test passes every time.</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Ask the agent to write a test for a page. Check that it uses roles or visible text (<code>getByRole</code>), not long fragile paths.</li>
+  <li>Ask the agent why a test failed. Give it the error and the trace, not only "it fails".</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li>"Executable doesn't exist": run <code>npx playwright install</code> to download the browsers.</li>
+  <li>Timeouts: is the application running at the address in your test?</li>
+  <li>A test is flaky: look for missing waits, and for tests that depend on each other.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Run <code>npx playwright test --ui</code> and watch each step.</li>
+          <li>Run <code>npx playwright codegen</code> and click around a page. What code does it write?</li>
+          <li>Point the test at your own Vite application from the previous guide.</li>
+        </ul>
+      </details>
+
+      <h2 id="projects">Projects to explore</h2>
+      <p>These open source projects on GitHub fit this unit. Read their code and documents, and run them in a practice folder. Before you reuse any code, read the project's licence file.</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Project</th><th>Licence</th><th>What it is and what to try</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://github.com/astral-sh/uv">astral-sh/uv</a></td><td>Apache-2.0</td><td>Fast Python package and project manager. Read the project documents about lock files and workspaces.</td></tr>
+            <tr><td><a href="https://github.com/casey/just">casey/just</a></td><td>CC0-1.0</td><td>The command runner used in this unit. Read the manual and the examples. Find three features you did not know.</td></tr>
+            <tr><td><a href="https://github.com/pydoit/doit">pydoit/doit</a></td><td>MIT</td><td>A Python task runner and build tool. Compare it with `just`. Read its tests and see how they are organised.</td></tr>
+            <tr><td><a href="https://github.com/spring-projects/spring-petclinic">spring-projects/spring-petclinic</a></td><td>Apache-2.0</td><td>A sample Java application with Maven and Gradle build files. Read `pom.xml` and the Gradle file. Match each part to the build lifecycle.</td></tr>
+            <tr><td><a href="https://github.com/realworld-apps/realworld">realworld-apps/realworld</a></td><td>Other (read the LICENSE file)</td><td>One app specification, built in many languages and frameworks. Pick two implementations. Compare how each one builds and tests.</td></tr>
+            <tr><td><a href="https://github.com/cypress-io/cypress-realworld-app">cypress-io/cypress-realworld-app</a></td><td>MIT</td><td>A large application with a big browser test suite (uses Cypress). Read the tests. Which would you write differently in Playwright?</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="explore">Questions to explore</h2>
+      <ul>
+        <li>Your test coverage is 100% and a bug still reached users. How can this happen?</li>
+        <li>Two agents give two different fixes. How do you decide which one to keep?</li>
+        <li>What should a build do if a dependency disappears from the internet tomorrow?</li>
+        <li>An agent fixed a failing test by deleting the test. How do you stop this from happening?</li>
+        <li>What would a good <code>AGENTS.md</code> for a small Python project say in ten lines?</li>
+        <li>How can you check that a test is really useful? Try breaking the code on purpose, in a new folder, and see if the test fails.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <p>Author: Aniket Pingley</p>
+  </footer>
+</body>
+</html>

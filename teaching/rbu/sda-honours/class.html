@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class | SDA Honours</title>
+  <meta name="description" content="How a Saturday class works, and how to give a seminar, a demo, and work with agents.">
+  <meta name="author" content="Aniket Pingley">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <span class="site">Software Development Automation</span>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="syllabus.html">Syllabus</a></li>
+        <li><a href="start.html">Start here</a></li>
+        <li><a href="class.html" aria-current="page">Class</a></li>
+        <li><a href="unit-1.html">Unit I</a></li>
+        <li><a href="unit-2.html">Unit II</a></li>
+        <li><a href="unit-3.html">Unit III</a></li>
+        <li><a href="unit-4.html">Unit IV</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <h1>Class</h1>
+      <p class="meta">Saturday format · seminar · demo · working with agents</p>
+
+      <p>On this page:</p>
+      <ul>
+        <li><a href="#saturday">A Saturday class</a></li>
+        <li><a href="#seminar">How to give a seminar</a></li>
+        <li><a href="#demo">How to give a demo</a></li>
+        <li><a href="#agents">Working with agents</a></li>
+        <li><a href="#stuck">If you are stuck</a></li>
+      </ul>
+
+      <h2 id="saturday">A Saturday class</h2>
+      <ol>
+        <li><strong>Seminar (30 to 45 minutes).</strong> One student teaches one topic at the whiteboard. No slides.</li>
+        <li><strong>Hands-on (the rest of the class).</strong> Everyone works on a lab computer or on their own laptop. Ask questions. Help each other.</li>
+      </ol>
+      <p>The topics for the seminars are on the unit pages. Everything is open book and open internet. You may use any tool, including agents.</p>
+
+      <h2 id="seminar">How to give a seminar</h2>
+      <h3>Before the class</h3>
+      <ol>
+        <li>Read your topic on the unit page. Read at least two of the "Go deeper" links.</li>
+        <li>Try it yourself on your computer. A topic you have only read is hard to teach.</li>
+        <li>Choose <strong>one main idea</strong>. Decide what the class must remember in the end.</li>
+        <li>Plan 2 or 3 drawings. For example: a flow with boxes and arrows, a branch graph, or a timeline.</li>
+        <li>Write 3 questions for the class. The "Ask yourself" questions are a good start.</li>
+      </ol>
+      <h3>In the class</h3>
+      <ul>
+        <li>Say the main idea in one sentence first.</li>
+        <li>Draw while you speak. Speak slowly. Use simple words.</li>
+        <li>Explain each new term the first time you use it.</li>
+        <li>Stop often and ask the class a question.</li>
+        <li>If you do not know an answer, say so. Then find it together on the internet.</li>
+      </ul>
+      <h3>After the class (optional)</h3>
+      <p>You may write a short summary of your topic for the next students. It is not graded. It is good practice for Git and for writing.</p>
+
+      <h2 id="demo">How to give a demo</h2>
+      <p>You show every assignment live, on a lab computer or on your own laptop. A demo is not a talk. It is proof that your work runs and that you understand it.</p>
+
+      <h3>What to show, in this order</h3>
+      <ol>
+        <li><strong>What you built.</strong> One or two sentences.</li>
+        <li><strong>It running.</strong> Run it live.</li>
+        <li><strong>How you checked it.</strong> Show a test result, a log or a command output. Do not only say "it works".</li>
+        <li><strong>What the agent did.</strong> Show one prompt you used and what came back.</li>
+        <li><strong>What you corrected.</strong> Show one place where the agent was wrong or weak, and what you changed.</li>
+      </ol>
+
+      <h3>Be ready for questions</h3>
+      <p>You must be able to explain any line in your project, even if an agent wrote it.</p>
+
+      <h3>The final assignment also needs</h3>
+      <ul>
+        <li>A real pipeline run, in the GitHub Actions or Jenkins screen, or its log.</li>
+        <li>The deployment in containers starting from your code.</li>
+        <li>Two agents or models working together. Show what one passed to the other, and what a person checked or approved.</li>
+      </ul>
+
+      <h3>Before you start the demo</h3>
+      <ul>
+        <li>Download packages, images and models first.</li>
+        <li>Push your project to GitHub. On a lab computer, also check that you can clone and run it from GitHub on the computer you will use.</li>
+        <li>Do not depend on the internet for things you can store.</li>
+        <li>Check that no API key is visible on the screen.</li>
+        <li>After the demo on a lab computer: sign out of every account and tool.</li>
+        <li>Practise once from start to end. Measure the time.</li>
+      </ul>
+
+      <h3>If the network or a cloud service fails</h3>
+      <p>Tell the instructor at once. You may show a recorded terminal session, but only for a network or service failure. The recording must show the same steps as the live demo, and you must still explain your work.</p>
+
+      <h2 id="agents">Working with agents</h2>
+      <p>A coding agent is a program that reads your files, runs commands and edits code for you. It works fast, but it can be wrong. Your job is to direct it and to check it.</p>
+      <ul>
+        <li><strong>Give clear instructions.</strong> Say what you want, which files, and how you will know it is done.</li>
+        <li><strong>Write acceptance criteria.</strong> For example: "all tests pass, and the command <code>just test</code> prints no error".</li>
+        <li><strong>Work in small steps.</strong> One small change, then check, then the next.</li>
+        <li><strong>Review every change.</strong> Run <code>git diff</code>. Read it. Run the tests yourself.</li>
+        <li><strong>Use Git as a safety net.</strong> Commit before you ask for a big change. Then you can go back.</li>
+        <li><strong>Keep secrets out.</strong> Never put keys or passwords in a prompt.</li>
+        <li><strong>Do not run unknown commands.</strong> If an agent suggests a command you do not understand, ask it to explain first.</li>
+        <li><strong>Write down what happened.</strong> Keep short notes: what you asked, what you got, what you changed.</li>
+      </ul>
+
+      <h2 id="stuck">If you are stuck</h2>
+      <ol>
+        <li>Read the error message slowly. Most of the answer is in it.</li>
+        <li>Run the command with <code>--help</code>. Search the official documents.</li>
+        <li>Ask an agent. Give it the exact error and what you already tried.</li>
+        <li>Check the answer. Do not copy and run it without understanding.</li>
+        <li>Ask a classmate or ask in class. Explaining the problem often shows the answer.</li>
+      </ol>
+
+      <div class="note warn">
+        <strong>Practise in a safe folder</strong>
+        <p>When you break things on purpose to learn, do it in a new empty folder. Never run delete or reset commands (such as <code>rm -rf</code> or <code>git reset --hard</code>) in a folder that has work you want to keep.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Author: Aniket Pingley</p>
+  </footer>
+</body>
+</html>

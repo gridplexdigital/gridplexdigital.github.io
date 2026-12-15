@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit IV | SDA Honours</title>
+  <meta name="description" content="Unit IV: configuration, infrastructure, deployment and multi-agent automation. Seminar topics and hands-on guides.">
+  <meta name="author" content="Aniket Pingley">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <span class="site">Software Development Automation</span>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="syllabus.html">Syllabus</a></li>
+        <li><a href="start.html">Start here</a></li>
+        <li><a href="class.html">Class</a></li>
+        <li><a href="unit-1.html">Unit I</a></li>
+        <li><a href="unit-2.html">Unit II</a></li>
+        <li><a href="unit-3.html">Unit III</a></li>
+        <li><a href="unit-4.html" aria-current="page">Unit IV</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <h1>Unit IV: Configuration, infrastructure, deployment and multi-agent automation</h1>
+      <p class="meta">Outcome CO4 · Seminar topics 25 to 32</p>
+
+      <p>In this unit you describe servers and infrastructure as code, deploy and roll back changes, and learn how one model or agent can direct others.</p>
+      <ul>
+        <li><a href="#tools">Tools for this unit</a></li>
+        <li><a href="#topics">Seminar topics 25 to 32</a></li>
+        <li><a href="#guides">Hands-on guides</a></li>
+        <li><a href="#projects">Projects to explore</a></li>
+        <li><a href="#explore">Questions to explore</a></li>
+      </ul>
+
+      <div class="note warn">
+        <strong>Practise safely</strong>
+        <p>Infrastructure tools can delete things. Work only in a new empty folder, and only with containers on the computer you are using. Read every plan before you apply it. Use a hosted model (Groq) if your memory is 8 GB.</p>
+      </div>
+
+      <h2 id="tools">Tools for this unit</h2>
+      <div class="table">
+        <table>
+          <thead><tr><th>Tool</th><th>Used for</th><th>Install on Windows</th></tr></thead>
+          <tbody>
+            <tr><td>Ansible</td><td>Configuration management</td><td>In WSL2: <code>sudo apt install ansible</code></td></tr>
+            <tr><td>OpenTofu</td><td>Infrastructure as code</td><td><code>winget install OpenTofu.Tofu</code></td></tr>
+            <tr><td>Docker Compose</td><td>Deploy applications with many containers</td><td>Part of Docker Desktop</td></tr>
+            <tr><td>MCP servers, Agent Skills</td><td>Give agents tools and procedures</td><td><code>npx @modelcontextprotocol/inspector</code> to test servers</td></tr>
+            <tr><td>OpenCode subagents</td><td>A large model directing smaller ones</td><td>Part of OpenCode</td></tr>
+            <tr><td>git worktree</td><td>Agents working in parallel</td><td>Part of Git</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="topics">Seminar topics 25 to 32</h2>
+
+      <details>
+        <summary>25. Configuration management and Ansible playbooks, inventory and roles</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>Configuration management makes many servers the same, by writing down what each server must look like and applying it by tool, not by hand.</li>
+  <li>Ansible has no agent on the servers. It connects (usually by SSH), runs small programs called modules, and disconnects.</li>
+  <li>Inventory: the list of servers, in groups. Playbook: a YAML file with plays. A play picks hosts and lists tasks. A task calls one module, such as <code>apt</code>, <code>copy</code>, <code>service</code> or <code>template</code>.</li>
+  <li>Idempotent: if the server is already in the wanted state, the task changes nothing. You can run a playbook many times safely.</li>
+  <li>Handlers run only when something changed, for example restart a service after its config file changed.</li>
+  <li>A role is a folder with a standard layout (<code>tasks/</code>, <code>templates/</code>, <code>defaults/</code>, <code>handlers/</code>) so you can reuse a set of tasks.</li>
+  <li>Useful options: <code>--check</code> shows what would change, <code>--diff</code> shows the changes in files.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw one control computer with arrows to three servers. Beside it, draw a playbook with two tasks, and mark each task changed or ok on the first and the second run.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What problem does configuration management solve when you have ten servers?</li>
+          <li>What are an inventory, a playbook, a task and a role?</li>
+          <li>What does "idempotent" mean? Why is it important?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://docs.ansible.com/ansible/latest/getting_started/index.html">Ansible: getting started</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>26. Infrastructure as code: compute, storage and network</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>Infrastructure as code (IaC) describes servers, disks, networks and containers in files. You keep the files in Git, review them, and apply them.</li>
+  <li>Declarative: you write the end state you want. The tool works out the steps.</li>
+  <li>A provider is a plugin that knows one platform (Docker, a cloud, and others). A resource is one thing to create, such as a container or a network.</li>
+  <li>State is a file that maps your configuration to real things. If you lose it, the tool no longer knows what it made. State can hold secrets, so do not commit it.</li>
+  <li><code>plan</code> shows what will change. <code>apply</code> makes the change. <code>destroy</code> removes it. Always read the plan.</li>
+  <li>Drift: someone changes a real thing by hand. The next <code>plan</code> shows the difference.</li>
+  <li>OpenTofu is an open-source tool made from the same ideas and file format as Terraform.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw three boxes: your files, the state, and the real world. Draw arrows for plan and apply between them.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>Why write infrastructure in files and not click in a web console?</li>
+          <li>What is "state"? What can go wrong if it is lost?</li>
+          <li>What is the difference between <code>plan</code> and <code>apply</code>?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://opentofu.org/docs/">OpenTofu documents</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>27. Monolith versus microservices</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>A monolith is one program deployed as one unit. It is simple to build, run and test. It becomes hard to change when it grows very large.</li>
+  <li>Microservices are many small programs that talk over the network. Each can be changed and deployed alone, and by a different team.</li>
+  <li>The price: network calls can fail or be slow, each service needs its own deployment and monitoring, and data is split across services, so a change that spans services is hard.</li>
+  <li>Many teams start with a well-organised monolith and split it only when there is a clear reason.</li>
+  <li>In DevOps, more services means more pipelines, more logs and more things to watch. Automation is not optional.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw one big box on the left. On the right draw five small boxes with arrows between them, and mark the arrows as places where things can fail.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What are the good and bad points of one big program?</li>
+          <li>What new problems appear when services talk over a network?</li>
+          <li>Would you start a small project as microservices? Why or why not?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://martinfowler.com/articles/microservices.html">Microservices (Martin Fowler)</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>28. Database migrations during deployment</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>A migration is a small, numbered script that changes the database structure, for example adds a column. A tool records which migrations are already applied.</li>
+  <li>Keep migrations in Git with the code. Never edit a migration that was already applied. Add a new one.</li>
+  <li>During a deploy, old and new code may run at the same time. The database must work with both.</li>
+  <li>Safe pattern, called expand and contract: (1) add the new column, allowed to be empty; (2) deploy code that writes to both; (3) copy old data; (4) switch to the new column; (5) later, remove the old column.</li>
+  <li>Before you migrate: make a backup and test that you can restore it. Test the migration on a copy of real data.</li>
+  <li>A big change on a big table can lock it. Plan the time, or change in small pieces.</li>
+  <li>Some changes cannot be undone, such as deleting data. Write the rollback plan first.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw five boxes in a row for the five steps of expand and contract, and write under each box what the old code and the new code can do.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What is a migration? Why do we keep migrations in Git?</li>
+          <li>Old code and new code may run at the same time. How must a migration be written for that?</li>
+          <li>How do you undo a migration that deleted a column?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://martinfowler.com/articles/evodb.html">Evolutionary database design</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>29. Deployment strategies and rollback</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>Recreate: stop the old version, start the new one. Simple, with some downtime.</li>
+  <li>Rolling: replace instances a few at a time. Old and new run together for a short time.</li>
+  <li>Blue-green: run the new version (green) beside the old (blue). Test green. Switch traffic. Keep blue ready for fast rollback.</li>
+  <li>Canary: send a small share of users to the new version first. If it is healthy, send more.</li>
+  <li>A health check tests that the service really answers, not only that the process is running. Make a smoke test part of the deploy.</li>
+  <li>Rollback: go back to the previous version. Keep the previous artifact. Practise the rollback, because a rollback never tested may not work.</li>
+  <li>Data is the hard part. A rollback of code does not undo a database change.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw two boxes, blue and green, and a switch in front that points to one of them. Mark where you test, and show the switch moving back for a rollback.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>Explain rolling, blue-green and canary deployments with a drawing.</li>
+          <li>How fast can you go back to the old version? How do you know it works?</li>
+          <li>Which parts of a deployment cannot be rolled back easily?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://martinfowler.com/bliki/BlueGreenDeployment.html">Blue-green deployment</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>30. Logging and monitoring</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>A log is a record of an event. A metric is a number over time, such as requests per second. A trace follows one request through many services.</li>
+  <li>Log levels: DEBUG, INFO, WARNING, ERROR. Use them. Structured logs (for example JSON) are easy for tools to search.</li>
+  <li>A useful log line has time, level, what happened, and an ID that links it with the request. Never log passwords or keys.</li>
+  <li>Four signals to watch: latency (how slow), traffic (how much), errors (how many fail), saturation (how full).</li>
+  <li>An alert must be actionable. If an alert fires and nobody needs to do anything, remove it.</li>
+  <li>A runbook is a short document that says what to do for each alert.</li>
+  <li>Agents can read logs and propose a cause. Remove secrets from the logs first. A person must approve any fix.</li>
+</ul>
+<pre><code>{"time":"2025-01-01T10:00:00Z","level":"ERROR",
+ "request_id":"a1b2","msg":"database timeout","ms":5000}</code></pre>
+<h3>Draw this on the board</h3>
+<p>Draw a service, with arrows to three boxes: logs, metrics and alerts. Then draw a person receiving the alert.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What is the difference between a log, a metric and an alert?</li>
+          <li>What makes a log line useful at 3 a.m.?</li>
+          <li>Why must a person approve before an automatic fix is applied?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://sre.google/sre-book/monitoring-distributed-systems/">Monitoring distributed systems (Google SRE book)</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>31. MCP and Agent2Agent (A2A)</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>The Model Context Protocol (MCP) is an open standard that lets an agent use tools and data from other programs. The agent is the client. The tool provider is the server.</li>
+  <li>An MCP server offers tools (actions), resources (data to read) and prompts (ready-made instructions). A local server often talks over standard input and output. A remote server uses HTTP.</li>
+  <li>One standard means one server can work with many agents.</li>
+  <li>Risk: a server can run code or read data on your computer. Use only servers you trust, and give them the least access. Text that comes back from a tool can also contain prompt injection.</li>
+  <li>Agent2Agent (A2A) is about agents talking to other agents, often from different makers. An agent describes what it can do in an Agent Card. Others can send it tasks.</li>
+  <li>A skill is different: a folder with a <code>SKILL.md</code> file that gives an agent a procedure, loaded when it is needed.</li>
+  <li>Short version: MCP gives an agent hands (tools). A2A lets agents talk to each other. Skills give an agent know-how.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw an agent box with arrows to two MCP server boxes. Then draw a second agent box and an arrow between the two agents, labelled A2A.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What problem does the Model Context Protocol (MCP) solve? Draw the client and the server.</li>
+          <li>What is the difference between a tool that an agent calls and another agent that it talks to?</li>
+          <li>What can go wrong if an agent trusts any MCP server?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://modelcontextprotocol.io/">Model Context Protocol</a></li>
+          <li><a href="https://a2a-protocol.org/">Agent2Agent protocol</a></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>32. One model instructing others: planner, worker and reviewer</summary>
+<h3>Key ideas</h3>
+<ul>
+  <li>Planner: a larger model that breaks the goal into small tasks, each with a way to check it.</li>
+  <li>Worker: a smaller or cheaper model that does one task at a time.</li>
+  <li>Reviewer: a different agent, with read-only access, that checks the result against the plan and the tests.</li>
+  <li>Why split: cost (big model only for planning), speed, and a fresh look (a reviewer does not share the worker's mistakes).</li>
+  <li>Pass data in a clear form, such as a short list with fixed fields. Vague handoffs lose information.</li>
+  <li>Failures: the plan is vague, the worker drifts away from the task, the reviewer agrees with everything.</li>
+  <li>Defences: run the real tests after each step, limit the number of retries, keep a log of each handoff, and keep a person as the final approver.</li>
+</ul>
+<h3>Draw this on the board</h3>
+<p>Draw three boxes in a row: planner, worker, reviewer. Add an arrow back from the reviewer to the worker, a test box in the middle, and a person at the end.</p>
+
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>Why use a large model for planning and a small model for the work?</li>
+          <li>What should the reviewer check? Who checks the reviewer?</li>
+          <li>Where must a person approve? Where can a machine decide alone?</li>
+        </ul>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://opencode.ai/docs/agents/">OpenCode agents</a></li>
+          <li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a></li>
+        </ul>
+      </details>
+
+      <h2 id="guides">Hands-on guides</h2>
+
+      <details>
+        <summary>Ansible</summary>
+        <p><strong>Goal:</strong> describe the state you want, and let a tool make it so.</p>
+<h3>How it works</h3>
+<p>Ansible runs on a control computer. For <code>localhost</code> with <code>connection: local</code> it does not use SSH. It first collects facts about the machine, then runs each task. Every module reports <code>ok</code> (already right), <code>changed</code> (it made a change) or <code>failed</code>. Ansible runs on Linux, so on Windows use WSL2.</p>
+
+        <h3>Install (inside WSL2)</h3>
+<pre><code>sudo apt update
+sudo apt install ansible
+ansible --version</code></pre>
+        <h3>First run</h3>
+        <p>Create <code>hello.yml</code> in your Linux home folder. It works on your own WSL2 and changes only a file in <code>/tmp</code>:</p>
+<pre><code>- name: Hello playbook
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Create a file
+      ansible.builtin.copy:
+        content: "hello\n"
+        dest: /tmp/sda-hello.txt</code></pre>
+<pre><code>ansible-playbook hello.yml --check
+ansible-playbook hello.yml
+ansible-playbook hello.yml</code></pre>
+        <h3>Check it worked</h3>
+        <p>The first real run shows <code>changed=1</code>. The second run shows <code>changed=0</code>. That is idempotence: the same playbook, run again, changes nothing.</p>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Replace the <code>copy</code> task with <code>ansible.builtin.command: echo hi</code>. It reports <code>changed</code> on every run. Add <code>changed_when: false</code> and compare. Why is a real module better?</li>
+  <li>Use <code>--syntax-check</code> after a deliberate YAML mistake.</li>
+  <li>Run with <code>--check --diff</code> after you change the text in <code>content</code>, and read the difference it shows.</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Ask the agent to turn a short shell script into a playbook. Run it with <code>--check --diff</code> first. Look for the <code>command</code> and <code>shell</code> modules, which are not idempotent.</li>
+  <li>Ask it to explain each module it chose.</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li><code>Permission denied</code> when installing packages: add <code>become: true</code> to the play, and run with <code>--ask-become-pass</code> if needed.</li>
+  <li>YAML errors: check indentation and use <code>ansible-playbook --syntax-check hello.yml</code>.</li>
+  <li>Do not run Ansible from <code>/mnt/c</code>. Keep the files in your Linux home folder.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Change the text in <code>content</code> and run again. What does Ansible report?</li>
+          <li>Read how an inventory file lists many servers.</li>
+          <li>Ask an agent to write a playbook. Run it with <code>--check</code> first and read every task.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>OpenTofu</summary>
+        <p><strong>Goal:</strong> create and remove infrastructure from a file. Here it is a Docker container.</p>
+<h3>How it works</h3>
+<p><code>tofu init</code> downloads the provider plugin. <code>tofu plan</code> compares three things: your files, the state, and the real world, and prints the difference. <code>tofu apply</code> does the change and updates the state. <code>tofu destroy</code> removes everything it made. Change a name or a port and the plan may say "replace", which means delete and create again.</p>
+
+        <h3>Install</h3>
+<pre><code>winget install OpenTofu.Tofu
+tofu --version</code></pre>
+        <h3>First run</h3>
+        <p>In a new empty folder, create <code>main.tf</code>. Docker Desktop must be running. On Windows, the Docker provider may need a host setting. Check the provider page if it cannot connect.</p>
+<pre><code>terraform {
+  required_providers {
+    docker = {
+      source = "kreuzwerker/docker"
+    }
+  }
+}
+
+provider "docker" {}
+
+resource "docker_image" "web" {
+  name = "nginx:alpine"
+}
+
+resource "docker_container" "web" {
+  name  = "tofu-demo"
+  image = docker_image.web.image_id
+  ports {
+    internal = 80
+    external = 8081
+  }
+}</code></pre>
+<pre><code>tofu init
+tofu plan
+tofu apply
+tofu destroy</code></pre>
+        <h3>Check it worked</h3>
+        <p>After <code>apply</code>, <code>docker ps</code> shows <code>tofu-demo</code> and <code>http://localhost:8081</code> opens the nginx page. After <code>destroy</code> the container is gone.</p>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Remove the container by hand with <code>docker rm -f tofu-demo</code>. Run <code>tofu plan</code>. Read how OpenTofu sees the drift.</li>
+  <li>Change the port and read whether the plan says update or replace.</li>
+  <li>Never try <code>-auto-approve</code> on something you have not planned and read.</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Ask the agent to write a configuration. Check the provider and its version, read the plan, and check for secrets in the files. Do not apply a plan you have not read.</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li>Windows cannot reach Docker: set the provider host to the Docker pipe, for example <code>host = "npipe:////./pipe/docker_engine"</code>, or run OpenTofu in WSL2.</li>
+  <li>"port is already allocated": pick another external port.</li>
+  <li>State is locked or broken: stop other runs first, then read the OpenTofu documents before you change state by hand.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Change the external port, run <code>tofu plan</code>, and read what will change before you apply.</li>
+          <li>Open the <code>terraform.tfstate</code> file. What does it store? Why must it not be shared in Git?</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Docker Compose</summary>
+        <p><strong>Goal:</strong> start several containers together from one file.</p>
+<h3>How it works</h3>
+<p>Compose reads <code>compose.yaml</code> and creates the services, a private network, and the volumes. On that network every service can reach the others by its service name, for example <code>cache</code>. <code>depends_on</code> controls start order. A healthcheck says when a service is ready, not only started.</p>
+
+        <h3>First run</h3>
+        <p>In a new folder, create <code>compose.yaml</code>:</p>
+<pre><code>services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "8082:80"
+  cache:
+    image: redis:alpine</code></pre>
+<pre><code>docker compose up -d
+docker compose ps
+docker compose logs web
+docker compose down</code></pre>
+        <h3>Check it worked</h3>
+        <p><code>docker compose ps</code> shows two running services. <code>http://localhost:8082</code> opens a page. After <code>down</code>, nothing is left running.</p>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Use a port that is already in use. Read the error and fix it.</li>
+  <li>Make a service fail on start, then read <code>docker compose logs service-name</code>.</li>
+  <li>Run <code>docker compose config</code> to see the final file after Compose reads it.</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Ask the agent to add a database service. Check: is the password written in the file? Move it to an <code>.env</code> file that is listed in <code>.gitignore</code>.</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li>YAML errors: check indentation. <code>docker compose config</code> shows where.</li>
+  <li>"port is already allocated": change the left number in <code>"8082:80"</code>.</li>
+  <li>A service cannot reach another: use the service name, not <code>localhost</code>, inside a container.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Add a named volume. Run <code>down</code> and <code>up</code> again. Does the data stay?</li>
+          <li>Read how two services find each other by name on the Compose network.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>MCP servers and Agent Skills</summary>
+        <p><strong>Goal:</strong> give an agent a new tool, and a written procedure.</p>
+<h3>How it works</h3>
+<p>The Inspector starts your server as a child process and talks to it over standard input and output. It shows the tools with their descriptions and inputs. An agent that uses the server reads these same descriptions to decide when to call a tool. A skill is loaded when its description matches the task.</p>
+
+        <h3>MCP: first run</h3>
+        <p>The MCP Inspector is a web page to try a server by hand. Node.js is needed.</p>
+<pre><code>npx @modelcontextprotocol/inspector</code></pre>
+        <p>Open the address it prints. Connect to a server, list its tools and call one.</p>
+        <h3>Agent Skills: first run</h3>
+        <p>A skill is a folder with a <code>SKILL.md</code> file. The file starts with a name and a short description, then gives steps in plain text.</p>
+<pre><code>---
+name: say-hello
+description: Use when the user asks for a greeting file.
+---
+
+1. Create a file named hello.txt.
+2. Write one friendly line in it.
+3. Show the user the file.</code></pre>
+        <p>Where you put the folder depends on the agent. Read your agent's documents for "skills".</p>
+        <h3>Check it worked</h3>
+        <p>In the Inspector, the tool list is not empty and a call returns a result. For a skill, the agent mentions the skill and follows the steps when you ask for a greeting file.</p>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Call a tool with a wrong or missing input. Read the error.</li>
+  <li>Read the tool's description. Is it clear when to use it? A vague description makes an agent use the tool wrongly.</li>
+  <li>Before you connect any server to an agent, list what it can read and write.</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Ask the agent to explain what a server's tools can do and what could go wrong. Check the answer against the server's code.</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li><code>npx</code> not found: install Node.js, then open a new terminal.</li>
+  <li>The server does not start: run its command by hand and read the output.</li>
+  <li>A skill is ignored: make the <code>description</code> say exactly when to use it.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Read the code of one small open-source MCP server. What tools does it offer?</li>
+          <li>An MCP server runs code on your computer. How do you decide to trust one?</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>OpenCode subagents</summary>
+        <p><strong>Goal:</strong> let one agent hand a job to another.</p>
+<h3>How it works</h3>
+<p>The main agent can call a subagent as a tool. The subagent has its own instructions, its own context, and its own tool permissions. It does its job and sends back a result. Because its context is separate, the main agent's context stays small.</p>
+
+        <h3>First run</h3>
+        <p>OpenCode lets you define agents as small Markdown files with a description and instructions. A subagent has <code>mode: subagent</code>. Read the <a href="https://opencode.ai/docs/agents/">agents page</a> for the current folder name and options. They change between versions.</p>
+        <h3>Check it worked</h3>
+        <p>When you ask the main agent for a task that fits the subagent, the screen shows that it called the subagent and shows what came back.</p>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Give a subagent a vague job and see what it returns. Then rewrite the job with a clear goal and a check.</li>
+  <li>Remove its permission to edit files. Does it still do its work? What can it no longer do?</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Ask the main agent to plan, the subagent to write, and a second subagent to review. Read each result. Run the real tests at the end.</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li>The agent file is not found: the folder name and file format change between versions. Read the OpenCode agents page for your version.</li>
+  <li>A model name is rejected: look up the correct name in the provider's list.</li>
+  <li>Costs or limits: use a smaller model for the worker.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Make a "reviewer" subagent that can only read files. Why is that safer?</li>
+          <li>Compare a large model for planning and a small model for the work. Check the small model's output yourself.</li>
+          <li>Read the <a href="recipes.html">planner, worker and reviewer recipe</a>.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>git worktree</summary>
+        <p><strong>Goal:</strong> have several working folders from one repository, so agents do not disturb each other.</p>
+<h3>How it works</h3>
+<p>A repository has one <code>.git</code> store. Each worktree is another folder, linked to that store, with its own branch checked out. A branch can be checked out in only one worktree at a time. Objects and history are shared, so worktrees are small and quick to make.</p>
+
+        <h3>First run</h3>
+        <p>In a Git repository that has at least one commit:</p>
+<pre><code>git worktree add ../work-a -b task-a
+git worktree add ../work-b -b task-b
+git worktree list</code></pre>
+        <h3>Check it worked</h3>
+        <p>You have two new folders next to your project. Each is on its own branch. A change in <code>work-a</code> does not appear in <code>work-b</code>.</p>
+        <h3>Clean up</h3>
+<pre><code>git worktree remove ../work-a
+git worktree remove ../work-b
+git branch -d task-a task-b</code></pre>
+        <h3>Break it on purpose</h3>
+<p>Do this only in a new, empty practice folder.</p>
+<ul>
+  <li>Try to check out <code>task-a</code> in the main folder while it is in <code>work-a</code>. Read the error.</li>
+  <li>Delete a worktree folder by hand. Run <code>git worktree list</code>, then <code>git worktree prune</code>.</li>
+  <li>Make a change in <code>work-a</code>, commit, and then see the commit from <code>work-b</code> with <code>git log task-a</code>.</li>
+</ul>
+<h3>With an agent</h3>
+<ul>
+  <li>Start one agent in each worktree with a different small task. Review each diff separately. Merge one branch at a time and run the tests after each merge.</li>
+</ul>
+<h3>If you are stuck</h3>
+<ul>
+  <li>"is already checked out": that branch is in another worktree. Use a different branch name.</li>
+  <li>A leftover entry in the list: run <code>git worktree prune</code>.</li>
+  <li>Keep worktree folders outside the main project folder, so they do not appear as files inside it.</li>
+</ul>
+<h3>Try next</h3>
+        <ul>
+          <li>Start one agent in each folder with a different small task. Merge the results.</li>
+          <li>What happens if both agents change the same line?</li>
+        </ul>
+      </details>
+
+      <h2 id="projects">Projects to explore</h2>
+      <p>These open source projects on GitHub fit this unit. Read their code and documents, and run them in a practice folder. Before you reuse any code, read the project's licence file.</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Project</th><th>Licence</th><th>What it is and what to try</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://github.com/opentofu/opentofu">opentofu/opentofu</a></td><td>MPL-2.0</td><td>The infrastructure as code tool used in this unit. Read the documents about state and providers.</td></tr>
+            <tr><td><a href="https://github.com/geerlingguy/ansible-for-devops">geerlingguy/ansible-for-devops</a></td><td>MIT</td><td>Ansible playbooks and roles for many setups. Last updated in May 2025, so some details may be old. Read one playbook. Run it with `--check` first.</td></tr>
+            <tr><td><a href="https://github.com/GoogleCloudPlatform/microservices-demo">GoogleCloudPlatform/microservices-demo</a></td><td>Apache-2.0</td><td>An app with 10 microservices. It is heavy to run. Read the architecture diagram. List what could fail between services.</td></tr>
+            <tr><td><a href="https://github.com/louislam/uptime-kuma">louislam/uptime-kuma</a></td><td>MIT</td><td>A self-hosted monitoring tool that runs in Docker. Run it with Compose. Add a monitor for a local service and stop the service.</td></tr>
+            <tr><td><a href="https://github.com/modelcontextprotocol/servers">modelcontextprotocol/servers</a></td><td>Check the LICENSE file</td><td>Reference MCP servers. Read one small server. List the tools it offers and what each can access.</td></tr>
+            <tr><td><a href="https://github.com/modelcontextprotocol/inspector">modelcontextprotocol/inspector</a></td><td>Check the LICENSE file</td><td>The tool that tests MCP servers. Use it to call a tool by hand and read the result.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="explore">Questions to explore</h2>
+      <ul>
+        <li>Your playbook is idempotent but one task always shows "changed". What do you check?</li>
+        <li>Who should be allowed to run `apply` on real infrastructure, and what must they see first?</li>
+        <li>A reviewer agent approves bad code. Name three ways to make the review stronger.</li>
+        <li>An agent proposes a fix for a failing service. What must you see before you approve it?</li>
+        <li>You roll back an application, but the database already changed. What now?</li>
+        <li>What is the smallest set of tools an agent needs for a job? Why give it no more?</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <p>Author: Aniket Pingley</p>
+  </footer>
+</body>
+</html>
